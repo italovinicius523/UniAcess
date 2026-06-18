@@ -1,0 +1,19 @@
+{% extends 'base.html' %} 
+
+{% block conteudo %} 
+
+<h1>Bem-vindo ao UniAcess</h1> 
+
+<p> 
+Sistema de denúncias sobre acessibilidade em locais públicos. 
+</p> 
+
+<h3>Notícias</h3> 
+
+<ul> 
+{% for noticia in noticias %} 
+    <li>{{ noticia }}</li> 
+{% endfor %} 
+</ul> 
+
+{% endblock %}

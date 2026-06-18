@@ -1,0 +1,39 @@
+{% extends 'base.html' %} 
+
+{% block conteudo %} 
+
+<h2>Lista de Denúncias</h2> 
+
+<table class="table"> 
+    
+<tr> 
+    <th>Denúncia</th> 
+    <th>Status</th> 
+</tr> 
+
+{% for item in lista %} 
+
+<tr> 
+    <td>{{ item.titulo }}</td> 
+    
+    <td> 
+        
+    {% if item.status == "Resolvido" %} 
+        ✅ {{ item.status }} 
+        
+    {% elif item.status == "Em análise" %} 
+        ⚠️ {{ item.status }} 
+    
+    {% else %} 
+        ❌ {{ item.status }} 
+        
+    {% endif %} 
+
+    </td> 
+</tr> 
+
+{% endfor %} 
+
+</table> 
+
+{% endblock %}
